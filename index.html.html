@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A personal artist portfolio showcasing 3D art, 2D illustration, character design, animation, storyboards and creative experiments.">
+<title>Personal Artist Portfolio — Selected Works</title>
+<style>
+
+:root {
+    --bg: #0b0c0e;
+    --panel: #121417;
+    --panel2: #191c20;
+    --text: #f1f0ec;
+    --muted: #92969d;
+    --line: #292d32;
+    --accent: #c8ff5e;
+
+    --serif: Georgia, serif;
+    --sans: Inter, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.wrap {
+    width: calc(100% - 60px);
+    margin: 0 auto;
+}
+
+.topbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-size: 13px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    font-size: 12px;
+    color: #b8bbc0;
+}
+
+nav a:hover,
+.textlink:hover {
+    color: var(--accent);
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 8px 11px;
+}
+
+.hero {
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 50px;
+    padding: 90px 0 80px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: .98;
+    letter-spacing: -.065em;
+    margin: 20px 0 25px;
+    max-width: 650px;
+}
+
+.hero h1 em {
+    font-family: var(--serif);
+    font-weight: 400;
+    color: #b8bbc0;
+}
+
+.intro {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 18px;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: .04em;
+}
+
+.btn.primary {
+    background: var(--accent);
+    color: #10120c;
+    border-color: var(--accent);
+    font-weight: 700;
+}
+
+.btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #10120c;
+}
+
+.hero {
+    min-height: 570px;
+    position: relative;
+    display: block;
+    padding: 90px 0 80px;
+    overflow: hidden;
+}
+
+.hero > div:first-child {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.hero-art video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.55;
+}
+
+.hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #0b0c0e 0%,
+        #0b0c0e99 45%,
+        #0b0c0e55 100%
+    );
+}
+
+.section {
+    padding: 75px 0;
+    border-top: 1px solid var(--line);
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.section-head h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: -.05em;
+    margin: 8px 0 0;
+}
+
+.section-head p {
+    max-width: 360px;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.filter {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: #aeb2b8;
+    padding: 8px 12px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #10120c;
+}
+
+.grid {
+    column-count: 4;
+    column-gap: 14px;
+}
+
+.project {
+    width: 100%;
+    display: inline-block;
+    vertical-align: top;
+    break-inside: avoid;
+    margin-bottom: 14px;
+}
+
+.project {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    transition: transform .25s, border-color .25s;
+    cursor: pointer;
+}
+
+.project {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project:hover {
+    transform: translateY(-4px);
+    border-color: #69734f;
+}
+
+.project:active {
+    transform: scale(0.96);
+}
+
+@keyframes categoryFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.project.filter-animate {
+    animation: categoryFade 0.4s ease both;
+}
+
+@keyframes cardPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.project.card-pop {
+    animation: cardPop 0.3s ease;
+}
+
+.thumb {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #333941, #171a1e);
+}
+
+.thumb img,
+.thumb video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.thumb:before {
+    display: none;
+}
+
+.project:has(.thumb video) .thumb::before {
+    content: "▶";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #10120c;
+    font-size: 20px;
+    padding-left: 4px;
+    opacity: 0;
+    transition: opacity .25s;
+    z-index: 2;
+}
+
+.project:has(.thumb video):hover .thumb::before {
+    opacity: 1;
+}
+.thumb:after {
+    content: attr(data-mark);
+    position: absolute;
+    right: 14px;
+    bottom: 8px;
+    font: italic 48px var(--serif);
+    color: #ffffff38;
+}
+
+.thumb.t2 {
+    background: linear-gradient(135deg, #332b32, #17171d);
+}
+
+.thumb.t2:before {
+    border-radius: 50% 50% 12% 12%;
+    transform: rotate(18deg);
+    background: linear-gradient(140deg, #e6b2a6aa, #5d414e);
+}
+
+.thumb.t3 {
+    background: linear-gradient(135deg, #243137, #111619);
+}
+
+.thumb.t3:before {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    transform: none;
+    background: linear-gradient(130deg, #b4d2d7aa, #3e6570);
+}
+
+.thumb.t4 {
+    background: linear-gradient(135deg, #3b3526, #181711);
+}
+
+.thumb.t4:before {
+    transform: rotate(35deg);
+    background: linear-gradient(135deg, #e9c56e99, #56411e);
+}
+
+.thumb.t5 {
+    background: linear-gradient(135deg, #292b3c, #12131a);
+}
+
+.thumb.t5:before {
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a9a6e899, #35365e);
+}
+
+.thumb.t6 {
+    background: linear-gradient(135deg, #34302d, #141311);
+}
+
+.thumb.t6:before {
+    clip-path: polygon(50% 0, 90% 20%, 100% 80%, 50% 100%, 0 80%, 10% 20%);
+    background: linear-gradient(135deg, #c58d6d99, #57392c);
+}
+
+.project-info {
+    padding: 15px 16px 17px;
+}
+
+.project-info small {
+    font-size: 9px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.project-info h3 {
+    margin: 5px 0 3px;
+    font-size: 16px;
+}
+
+.project-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.category {
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.category .num {
+    font: italic 24px var(--serif);
+    color: var(--accent);
+}
+
+.category h3 {
+    font-size: 17px;
+    margin: 12px 0 2px;
+}
+
+.category p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 70px;
+}
+
+.about h2 {
+    font-size: 42px;
+    line-height: 1.05;
+    letter-spacing: -.05em;
+    margin: 10px 0;
+}
+
+.about-copy {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 650px;
+}
+
+.skill-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.skill-tags span {
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+    font-size: 10px;
+    color: #c2c5ca;
+}
+
+.contact {
+    background: var(--panel);
+    padding: 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.contact h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: -.05em;
+    margin: 8px 0;
+}
+
+.contact p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.contact a {
+    white-space: nowrap;
+}
+
+.contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-top: 25px;
+}
+
+.contact-details p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.contact-details strong {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.contact-details a {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.contact-details a:hover {
+    color: var(--accent);
+}
+
+footer {
+    padding: 28px 0;
+    color: #777d85;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    margin-top: 70px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 5;
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.modal.open {
+    display: flex;
+    opacity: 1;
+}
+
+.modal.open .modal-box {
+    animation: viewerPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.video-modal.open .video-modal-box {
+    animation: viewerPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.image-viewer.open .image-viewer-box {
+    animation: viewerPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes viewerPop {
+    from {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.video-modal {
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    z-index: 10;
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.video-modal.open {
+    display: flex;
+    opacity: 1;
+}
+
+.video-modal-box {
+    position: relative;
+    width: fit-content;
+    max-width: 90%;
+    max-height: 85vh;
+    background: #121417;
+    border: 1px solid var(--accent);
+    padding: 8px;
+    border-radius: 6px;
+
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+/* IMAGE VIEWER */
+.image-viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 20;
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.image-viewer.open {
+    display: flex;
+    opacity: 1;
+}
+
+.image-viewer-box {
+    position: relative;
+    max-width: 90%;
+    max-height: 85vh;
+    background: #121417;
+    border: 1px solid var(--accent);
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.image-viewer-box img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.image-viewer-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #10120c;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.image-viewer-close:hover {
+    background: white;
+}
+
+.video-modal-box video {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 75vh;
+    display: block;
+    background: #000;
+    object-fit: contain;
+    accent-color: var(--accent);
+}
+
+.custom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    background: #121417;
+    color: #f1f0ec;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-shrink: 1;
+}
+
+.custom-controls button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.custom-controls input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 5px;
+    appearance: none;
+    background: #393e44;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.custom-controls button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.custom-controls input[type="range"] {
+    flex: 1;
+    height: 5px;
+    appearance: none;
+    background: #393e44;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.custom-controls input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.custom-controls input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.custom-controls button:hover {
+    color: white;
+}
+
+@media (max-width: 520px) {
+    .custom-controls {
+        gap: 7px;
+        padding: 10px;
+    }
+}
+
+.video-close {
+    position: absolute;
+    top: -42px;
+    right: 0;
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-box {
+    width: min(600px, 100%);
+    background: #15181c;
+    border: 1px solid #454b52;
+    padding: 28px;
+    position: relative;
+}
+
+.modal-box h3 {
+    font-size: 28px;
+    margin: 6px 0;
+}
+
+.modal-box p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.close {
+    position: absolute;
+    right: 16px;
+    top: 14px;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #111418;
+        padding: 20px 24px;
+        flex-direction: column;
+        z-index: 3;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 0;
+    }
+
+    .grid {
+        column-count: 2;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact {
+        padding: 28px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .wrap {
+        width: min(100% - 32px, 1180px);
+    }
+
+    .grid {
+    column-count: 2;
+    column-gap: 10px;
+}
+
+.project-info {
+    padding: 10px;
+}
+
+.project-info h3 {
+    font-size: 13px;
+}
+
+.project-info p {
+    font-size: 10px;
+}
+
+    .category-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero h1 {
+    font-size: clamp(42px, 12vw, 54px);
+}
+
+.hero {
+    min-height: 520px;
+    padding: 75px 0 60px;
+}
+
+.hero > div:first-child {
+    max-width: 100%;
+}
+
+.intro {
+    font-size: 14px;
+}
+    .contact {
+        padding: 24px;
+    }
+
+    footer {
+        gap: 10px;
+        flex-direction: column;
+    }
+}
+
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="brand" href="#home">Josh Española<span>®</span></a>
+  <nav id="nav"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
+  <button class="menu" id="menu">MENU</button>
+</header>
+<main>
+<section class="wrap hero" id="home">
+  <div><div class="eyebrow">Independent artist · Portfolio</div>
+    <h1>Art, in<br><em>every form.</em></h1>
+    <p class="intro">A collection of spaces I build, objects I design, characters I bring to life, and stories I tell through animation and illustration.</p>
+    <div class="actions"><a class="btn primary" href="#work">EXPLORE MY WORK ↘</a><a class="btn" href="#about">A LITTLE ABOUT ME</a></div>
+  </div>
+  <div class="hero-art">
+    <video autoplay muted loop playsinline>
+        <source src="images/3d-animation/3D animation.mp4" type="video/mp4">
+    </video>
+</div>
+</section>
+
+<section class="wrap section" id="work">
+  <div class="section-head"><div><div class="eyebrow">A selection of projects</div><h2>Selected works<span style="color:var(--accent)">.</span></h2></div><p>A growing archive of personal projects, experiments, studies, and finished pieces.</p></div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">ALL WORKS</button><button class="filter" data-filter="objects">3D MODELS</button><button class="filter" data-filter="3danimation">3D ANIMATION</button><button class="filter" data-filter="2danimation">2D ANIMATION</button><button class="filter" data-filter="illustration">2D ILLUSTRATION</button>
+  </div>
+  <div class="grid" id="projectGrid">
+
+<article class="project" data-category="objects"
+    data-title="Isometric Room"
+    data-desc="3D room modeling and environment design.">
+    <div class="thumb">
+        <img src="images/3d-rooms/Isometric Room.png" alt="Isometric Room">
+    </div>
+    <div class="project-info">
+        <small>3D ROOM MODEL</small>
+        <h3>Isometric Room</h3>
+        <p>3D Modeling · Environment Design</p>
+    </div>
+</article>
+
+<article class="project" data-category="objects"
+    data-title="Perfume Bottle"
+    data-desc="3D object modeling and product visualization.">
+    <div class="thumb">
+        <img src="images/3d-objects/Perfume Bottle.png" alt="Perfume Bottle">
+    </div>
+    <div class="project-info">
+        <small>3D OBJECT</small>
+        <h3>Perfume Bottle</h3>
+        <p>3D Modeling · Product Design</p>
+    </div>
+</article>
+
+<article class="project" data-category="3danimation"
+    data-title="Character Animation"
+    data-desc="3D character animation project.">
+    <div class="thumb">
+        <video playsinline preload="metadata">
+            <source src="images/3d-animation/Character animation.mp4#t=2" type="video/mp4">
+        </video>
+    </div>
+    <div class="project-info">
+        <small>3D ANIMATION</small>
+        <h3>Character Animation</h3>
+        <p>3D Animation · Character Performance</p>
+    </div>
+    
+</article>
+
+<article class="project" data-category="2danimation"
+    data-title="Pose to Pose"
+    data-desc="2D frame-by-frame animation.">
+    <div class="thumb">
+        <video playsinline preload="metadata">
+            <source src="images/2d-animation/Pose to Pose.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="project-info">
+        <small>2D ANIMATION</small>
+        <h3>Pose to Pose</h3>
+        <p>2D Animation · Timing · Spacing</p>
+    </div>
+</article>
+<article class="project" data-category="3danimation"
+    data-title="3D Animation"
+    data-desc="3D animation project.">
+    <div class="thumb">
+        <video playsinline preload="metadata">
+            <source src="images/3d-animation/3D animation.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="project-info">
+        <small>3D ANIMATION</small>
+        <h3>Transit</h3>
+        <p>3D Animation · Movement</p>
+    </div>
+</article>
+
+<article class="project" data-category="3danimation"
+    data-title="Interstellar"
+    data-desc="3D animation project.">
+    <div class="thumb">
+        <video playsinline preload="metadata">
+            <source src="images/3d-animation/Interstellar.mp4#t=5" type="video/mp4">
+        </video>
+    </div>
+    <div class="project-info">
+        <small>3D ANIMATION</small>
+        <h3>Interstellar</h3>
+        <p>3D Animation · Visual Storytelling</p>
+    </div>
+</article>
+
+<article class="project" data-category="3danimation"
+    data-title="Knights"
+    data-desc="3D animation project.">
+    <div class="thumb">
+        <video playsinline preload="metadata">
+            <source src="images/3d-animation/Knights.mp4#t=39" type="video/mp4">
+        </video>
+    </div>
+    <div class="project-info">
+        <small>3D ANIMATION</small>
+        <h3>Knights</h3>
+        <p>3D Animation · Action</p>
+    </div>
+</article>
+
+<article class="project" data-category="3danimation"
+    data-title="Product"
+    data-desc="3D product animation project.">
+    <div class="thumb">
+        <video playsinline preload="metadata">
+            <source src="images/3d-animation/Product.mp4#t=5" type="video/mp4">
+        </video>
+    </div>
+    <div class="project-info">
+        <small>3D ANIMATION</small>
+        <h3>Product</h3>
+        <p>3D Animation · Product Visualization</p>
+    </div>
+</article>
+
+<article class="project" data-category="illustration"
+    data-title="Room Illustration"
+    data-desc="2D illustration and visual artwork.">
+    <div class="thumb">
+        <img src="images/2d-illustrations/room.png" alt="Room Illustration">
+    </div>
+    <div class="project-info">
+        <small>2D ILLUSTRATION</small>
+        <h3>Room Illustration</h3>
+        <p>Digital Art · Illustration</p>
+    </div>
+</article>
+
+  </div>
+</section>
+
+<section class="wrap section about" id="about">
+  <div><div class="eyebrow">The person behind the work</div><h2>A little about<br><em style="font-family:var(--serif);font-weight:400">the artist.</em></h2></div>
+  <div><p class="about-copy">Hi, I'm <strong style="color:var(--text)">Josh Española</strong> — an artist and creative who enjoys exploring different ways to tell stories and bring ideas to life. My work focuses on 3D room and object modeling, 3D character animation, 2D animation, and 2D illustration. I'm always learning, experimenting, and looking for new ways to grow through making.</p><p class="about-copy">This portfolio is a collection of my creative journey: finished pieces, ongoing projects, personal experiments, and the process behind them.</p><div class="skill-tags"><span>3D OBJECT MODELING</span><span>3D ANIMATION</span><span>2D ANIMATION</span><span>2D ILLUSTRATION</span></div></div>
+</section>
+
+<section class="wrap section" id="contact">
+  <div class="contact">
+    <div>
+      <div class="eyebrow">Have a project in mind?</div>
+      <h2>Let's make<br><em style="font-family:var(--serif);font-weight:400">something memorable.</em></h2>
+      <p>For collaborations, opportunities, or just to say hello.</p>
+
+      <div class="contact-details">
+        <p>
+          <strong>Email</strong><br>
+          <a href="mailto:josherickespanola@gmail.com">josherickespanola@gmail.com</a>
+        </p>
+
+        <p>
+          <strong>Phone</strong><br>
+          <a href="tel:+639465422757">+63 946 542 2757</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+ 
+</main>
+<footer class="wrap"><span>© <span id="year"></span> JOSH ESPAÑOLA. ALL RIGHTS RESERVED.</span><span>MADE WITH CURIOSITY & A LOT OF COFFEE.</span></footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="close">×</button><div class="eyebrow">Project details</div><h3 id="modalTitle"></h3><p id="modalDesc"></p><p style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Replace this sample card with your own artwork and project information.</p></div></div>
+<div class="video-modal" id="videoModal">
+    <div class="video-modal-box">
+        <button class="video-close" id="videoClose">×</button>
+        <video id="modalVideo" playsinline></video>
+
+<div class="custom-controls">
+    <button id="playPause">▶</button>
+
+    <span id="currentTime">0:00</span>
+
+    <input type="range" id="videoProgress" min="0" max="100" value="0">
+
+    <span id="duration">0:00</span>
+
+</div>
+</div>
+</div>
+
+<!-- IMAGE VIEWER -->
+<div class="image-viewer" id="imageViewer">
+    <div class="image-viewer-box">
+        <button class="image-viewer-close" id="imageViewerClose">×</button>
+        <img id="expandedImage" src="" alt="Expanded artwork">
+    </div>
+</div>
+
+<script>
+const filters=document.querySelectorAll('.filter'), cards=document.querySelectorAll('.project');
+
+function choose(category) {
+    filters.forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === category);
+    });
+
+    cards.forEach(c => {
+        const show = category === 'all' || c.dataset.category === category;
+
+        c.style.display = show ? 'inline-block' : 'none';
+
+        if (show) {
+            c.classList.remove('filter-animate');
+
+            void c.offsetWidth;
+
+            c.classList.add('filter-animate');
+        }
+    });
+}
+
+filters.forEach(b => b.addEventListener('click', () => choose(b.dataset.filter)));
+
+cards.forEach(c => {
+    c.addEventListener('click', () => {
+        c.classList.remove('card-pop');
+        void c.offsetWidth;
+        c.classList.add('card-pop');
+    });
+});
+
+cards.forEach(c => c.addEventListener('click', () => {
+    const video = c.querySelector('.thumb video');
+
+    if (video) {
+        const modalVideo = document.getElementById('modalVideo');
+        const videoModal = document.getElementById('videoModal');
+
+        modalVideo.src = video.querySelector('source').src.split('#')[0];
+
+        modalVideo.load();
+
+        modalVideo.addEventListener('loadedmetadata', function showVideo() {
+            videoModal.classList.add('open');
+            modalVideo.play();
+        }, { once: true });
+    } else {
+    const image = c.querySelector('.thumb img');
+
+    if (image) {
+        document.getElementById('expandedImage').src = image.src;
+        document.getElementById('imageViewer').classList.add('open');
+    }
+}
+}));
+document.getElementById('videoClose').onclick=()=>document.getElementById('videoModal').classList.remove('open');
+// Close image viewer
+const imageViewer = document.getElementById('imageViewer');
+
+function closeImageViewer() {
+    imageViewer.classList.remove('open');
+    document.getElementById('expandedImage').src = '';
+}
+
+document.getElementById('imageViewerClose').onclick = closeImageViewer;
+
+imageViewer.addEventListener('click', (e) => {
+    if (e.target === imageViewer) {
+        closeImageViewer();
+    }
+});
+const videoModal = document.getElementById('videoModal');
+const modalVideo = document.getElementById('modalVideo');
+
+const playPause = document.getElementById('playPause');
+const videoProgress = document.getElementById('videoProgress');
+const currentTime = document.getElementById('currentTime');
+const duration = document.getElementById('duration');
+
+function formatTime(time) {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+// Play and pause
+playPause.addEventListener('click', () => {
+    if (modalVideo.paused) {
+        modalVideo.play();
+    } else {
+        modalVideo.pause();
+    }
+});
+
+// Update button when video plays or pauses
+modalVideo.addEventListener('play', () => {
+    playPause.textContent = 'Ⅱ';
+});
+
+modalVideo.addEventListener('pause', () => {
+    playPause.textContent = '▶';
+});
+
+modalVideo.addEventListener('ended', () => {
+    closeVideo();
+});
+
+// Display video duration
+modalVideo.addEventListener('loadedmetadata', () => {
+    duration.textContent = formatTime(modalVideo.duration);
+});
+
+// Update timeline while video plays
+modalVideo.addEventListener('timeupdate', () => {
+    currentTime.textContent = formatTime(modalVideo.currentTime);
+
+    videoProgress.value =
+        (modalVideo.currentTime / modalVideo.duration) * 100;
+});
+
+// Allow dragging the timeline
+videoProgress.addEventListener('input', () => {
+    modalVideo.currentTime =
+        (videoProgress.value / 100) * modalVideo.duration;
+});
+
+function closeVideo() {
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.load();
+    videoModal.classList.remove('open');
+}
+
+document.getElementById('videoClose').onclick = closeVideo;
+
+videoModal.addEventListener('click', e => {
+    if (e.target === videoModal) {
+        closeVideo();
+    }
+});
+
+document.getElementById('videoModal').addEventListener('click',e=>{if(e.target.id==='videoModal')e.currentTarget.classList.remove('open')});
+document.getElementById('menu').onclick=()=>{const n=document.getElementById('nav');n.style.display=n.style.display==='flex'?'none':'flex'};
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
